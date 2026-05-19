@@ -1,0 +1,22 @@
+server:
+  port: 8082
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: orders-consumer-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: com.example.kafka_consumer.domain.model.Order
+
+aws:
+  dynamodb:
+    endpoint: http://localhost:4566
+    region: us-east-1
+
+app:
+  kafka:
+    topic: orders
