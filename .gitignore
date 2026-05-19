@@ -1,0 +1,22 @@
+# Claude Code
+.claude/
+
+# macOS
+.DS_Store
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Maven
+target/
+
+# Docker
+floci-data/
+
+# Zips
+*.zip
+
+# Logs
+*.log
