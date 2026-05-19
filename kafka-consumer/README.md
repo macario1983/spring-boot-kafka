@@ -5,7 +5,7 @@ Serviço que consome pedidos do Apache Kafka e persiste no DynamoDB (Floci).
 ## Stack
 
 - Spring Boot 4.0, Java 21, Maven
-- Spring Kafka, AWS SDK DynamoDB Enhanced
+- Spring WebMVC, Spring Kafka, AWS SDK DynamoDB Enhanced
 
 ## Porta
 
@@ -15,7 +15,7 @@ Serviço que consome pedidos do Apache Kafka e persiste no DynamoDB (Floci).
 
 Ouve o tópico Kafka `orders` (`orders-consumer-group`) e para cada mensagem recebida faz `putItem` na tabela DynamoDB `orders`.
 
-O JSON é desserializado diretamente para o record `com.example.kafka_consumer.domain.model.Order` através de `spring.json.value.default.type`.
+A mensagem é recebida como `String` e desserializada manualmente via Jackson 3 `ObjectMapper` (compatível com Spring Boot 4.0).
 
 ## Arquitetura hexagonal
 
@@ -36,9 +36,7 @@ Kafka ──> KafkaOrderListener (infrastructure/messaging)
 ```yaml
 # application.yml
 spring.kafka.consumer.group-id: orders-consumer-group
-spring.kafka.consumer.value-deserializer: JsonDeserializer
-spring.kafka.consumer.properties.spring.json.use.type.headers: false
-spring.kafka.consumer.properties.spring.json.value.default.type: com.example.kafka_consumer.domain.model.Order
+spring.kafka.consumer.value-deserializer: StringDeserializer
 aws.dynamodb.endpoint: http://localhost:4566
 ```
 
